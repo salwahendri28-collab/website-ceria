@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edukasi Ceria – Layanan Psikologi dan Panduan Stimulasi Anak</title>
+<link rel="icon" id="fav" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#fbfaf6;--surf:#fff;--ink:#1d2b2b;--mute:#566767;--teal:#0f5b5b;--sun:#f2b632;--line:#e3e0d5;--tealtx:#fff;--soft:#eef5f3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10191a;--surf:#172425;--ink:#eef2ef;--mute:#a7b8b5;--teal:#5fc2b8;--line:#2b3c3d;--tealtx:#10191a;--soft:#1b2c2d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10191a;--surf:#172425;--ink:#eef2ef;--mute:#a7b8b5;--teal:#5fc2b8;--line:#2b3c3d;--tealtx:#10191a;--soft:#1b2c2d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Nunito,system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:12px 5vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.brand{font-weight:800;font-size:20px}nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:8px 13px;border-radius:99px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav a[aria-current=page]{background:var(--teal);color:var(--tealtx)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main{max-width:980px;margin:0 auto;padding:28px 5vw 64px}
+h1{font-size:clamp(28px,6vw,46px);line-height:1.12;margin:0 0 12px;font-weight:800}h2{font-size:23px;margin:30px 0 12px}p{max-width:62ch}
+.lead{color:var(--mute);font-size:18px}.sm{font-size:15px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:18px}.soft{background:var(--soft)}.wide{grid-column:1/-1}
+.hero{background:var(--teal);color:var(--tealtx);border-radius:24px;padding:28px 24px;margin-bottom:18px}
+.hero .lead{color:inherit;opacity:.9}
+.btn{font:inherit;font-weight:800;padding:12px 20px;border:0;border-radius:12px;background:var(--sun);color:#1d2b2b;cursor:pointer;text-decoration:none;display:inline-block;margin:10px 8px 0 0}
+.btn.alt{background:none;color:var(--teal);border:2px solid var(--teal)}.hero .btn.alt{color:var(--tealtx);border-color:var(--tealtx)}
+input[type=date]{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--ink)}
+label{font-weight:600;display:block;margin:0 0 4px}
+.ages{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.ages button,.chip{font:inherit;font-weight:800;padding:12px 18px;border-radius:14px;border:2px solid var(--teal);background:var(--surf);color:var(--ink);cursor:pointer}
+.ages button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1d2b2b}
+.act{border-left:6px solid var(--c);background:var(--surf);border-radius:12px;border:1px solid var(--line);border-left-width:6px;margin:10px 0;padding:4px 14px}
+.act summary{cursor:pointer;font-weight:800;padding:10px 0;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.act dl{margin:0 0 8px}.act dt{font-weight:800;font-size:14px;color:var(--mute);margin-top:6px}.act dd{margin:0}
+.ic{border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:4px 10px;font:inherit;cursor:pointer}
+.ic[aria-pressed=true]{background:var(--teal);color:var(--tealtx);border-color:var(--teal)}
+.asp{font-weight:800;font-size:19px;margin:22px 0 4px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;max-width:360px}.bar i{display:block;height:100%;background:var(--teal)}
+.note{background:var(--soft);border-left:5px solid var(--sun);padding:12px 16px;border-radius:8px;color:var(--mute);margin-top:22px;max-width:70ch}
+ul{margin:6px 0 0;padding-left:20px}li{margin:4px 0}
+details.tip{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:10px 0}details.tip summary{cursor:pointer;font-weight:800;padding:10px 0}
+footer{padding:24px 5vw;color:var(--mute);border-top:1px solid var(--line);font-size:15px}.who{font-weight:800;color:var(--ink);margin-top:6px}
+[hidden]{display:none!important}
+.auth{max-width:460px}.row{display:grid;gap:12px;margin:12px 0}
+.field input,.field select,.field textarea{font:inherit;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--ink)}
+.field input[type=radio]{width:auto;padding:0}.field textarea{min-height:76px;resize:vertical}
+.radios{display:flex;flex-wrap:wrap;gap:8px}.radios label{display:flex;gap:6px;align-items:center;margin:0;padding:8px 12px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600}
+.radios input:checked+span{font-weight:800}.radios label:has(input:checked){border-color:var(--teal);background:var(--soft)}
+.msg{padding:10px 14px;border-radius:10px;background:var(--soft);border-left:5px solid var(--teal);margin:12px 0}.msg.err{border-left-color:#c0392b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:12px 0}.stat{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.stat b{display:block;font-size:26px;line-height:1.1}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.tblw{overflow-x:auto}.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:800;border:1px solid var(--line)}
+.warn{border-left:6px solid #c0392b}.btn.sm2{padding:6px 12px;font-size:14px;margin:0}.btn.dng{background:none;color:#c0392b;border:2px solid #c0392b}
+.aspbar{display:grid;grid-template-columns:150px 1fr 60px;gap:8px;align-items:center;margin:6px 0}@media(max-width:480px){.aspbar{grid-template-columns:1fr 60px}.aspbar .bar{grid-column:1/-1;order:3}}
+.gate{max-width:520px;margin:0 auto}.hero .btn{margin-top:0}.who2{display:flex;gap:8px;align-items:center}.tg{background:var(--soft);border-radius:8px;padding:6px 10px;margin-top:6px;font-size:14px}.rk tr.att td:first-child{border-left:5px solid #c0392b}
+
+.brand{display:flex;align-items:center}
+.logo{width:40px;height:40px;border-radius:50%;background:#fff;margin-right:10px;box-shadow:0 0 0 1px var(--line);flex:none}
+.logo.big{width:88px;height:88px;display:block;margin:0 0 14px;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+#print-report{display:none;font:11pt/1.45 Nunito,Arial,sans-serif;color:#111;background:#fff}
+#print-report.show{display:block;position:fixed;inset:0;z-index:50;overflow:auto;padding:0 16px 40px}
+#print-report .rp-in{max-width:794px;margin:0 auto;overflow-x:auto}
+#print-report *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
+.rp-tool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;background:#fff;padding:10px 0;margin-bottom:12px;border-bottom:1px solid #ddd;font-size:13px;color:#444;z-index:2}
+.rp-tool .btn{margin:0;color:#1d2b2b}
+@media print{
+@page{size:A4;margin:14mm}
+html,body{background:#fff!important;color:#111!important}
+body>header,body>main,body>footer{display:none!important}
+#print-report.show{position:static;overflow:visible;padding:0}
+.rp-tool{display:none!important}
+}
+.rp-head{display:flex;gap:14px;align-items:center;border-bottom:3px solid #0f5b5b;padding-bottom:10px;margin-bottom:14px}
+.rp-head img{width:64px;height:64px;border-radius:50%}
+.rp-org{font-size:18pt;font-weight:800;color:#0f5b5b;line-height:1.1}.rp-sub{font-size:9.5pt;color:#444}
+#print-report h1{font-size:17pt;margin:0 0 10px}
+#print-report h2{font-size:12pt;color:#0f5b5b;border-bottom:1px solid #cfd8d6;margin:16px 0 8px;padding-bottom:2px;break-after:avoid}
+.rp-id,.rp-t{width:100%;border-collapse:collapse}
+.rp-id td{padding:3px 6px;vertical-align:top}.rp-id td:nth-child(odd){color:#555;width:17%}.rp-id td:nth-child(even){font-weight:700;width:33%}
+.rp-t th,.rp-t td{border:1px solid #bfc9c7;padding:5px 7px;text-align:left;vertical-align:top;font-size:10pt}
+.rp-t th{background:#e8f1ef}.rp-t tr{break-inside:avoid}
+.rp-stats{display:flex;flex-wrap:wrap;gap:8px}.rp-stats div{flex:1;border:1px solid #bfc9c7;border-radius:8px;padding:6px 8px;font-size:9.5pt}.rp-stats b{display:block;font-size:17pt;line-height:1.1}
+.rp-asp{display:grid;grid-template-columns:140px 1fr 46px;gap:8px;align-items:center;margin:5px 0;font-size:10pt}
+.rp-bar{height:10px;background:#e3e7e6;border-radius:6px;overflow:hidden}.rp-bar i{display:block;height:100%}
+.rp-box{border-left:5px solid #f2b632;background:#fdf7e6;padding:8px 12px;border-radius:6px;break-inside:avoid}
+.rp-warn{border-left-color:#c0392b;background:#fbeceb}
+#print-report ul{margin:4px 0 0;padding-left:18px}
+.rp-sign{display:flex;gap:40px;margin-top:10px;break-inside:avoid}.rp-sign>div{flex:1;text-align:center}.rp-sign span{display:block;border-top:1px solid #111;margin-top:60px;padding-top:3px}
+.rp-foot{font-size:8.5pt;color:#555;margin-top:16px}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><img class="logo" data-logo alt="" width="40" height="40">Edukasi Ceria</div>
+<nav id="nav" aria-label="Menu utama"></nav>
+</header>
+<main>
+<section id="beranda" data-view>
+<div id="shortcut"></div>
+<div id="pubhome"><div class="hero">
+<img class="logo big" data-logo alt="Logo Edukasi Ceria" width="88" height="88">
+<h1>Bermain, belajar, dan tumbuh bersama</h1>
+<p class="lead">Panduan stimulasi anak usia 0–5 tahun dari Edukasi Ceria, layanan psikologi di Drien Rampak, Aceh Barat. Cocok untuk orang tua yang menitipkan atau mendampingkan anak bersama kami.</p>
+<a class="btn" href="#panduan">Lihat Panduan</a><a class="btn alt" href="https://edukasiceria.vercel.app" target="_blank" rel="noopener">Website Edukasi Ceria</a>
+</div>
+<div class="grid">
+<div class="card"><h3>Berapa usia si kecil?</h3><label for="dob">Tanggal lahir anak</label><input type="date" id="dob"><p id="agetxt" class="sm" role="status"></p><a class="btn" id="goage" href="#panduan" hidden>Buka panduan usia ini</a></div>
+<div class="card soft"><h3>💡 Ide bermain hari ini</h3><div id="idea"></div><button class="btn alt" id="more" style="color:var(--teal);border-color:var(--teal)">Ide lain</button></div>
+</div>
+<h2>Layanan Edukasi Ceria</h2>
+<div class="grid"><div class="card"><h3>Konsultasi</h3><p>Konsultasi dan konsultasi anak.</p></div><div class="card"><h3>Asesmen</h3><p>Tes IQ, kesiapan sekolah, minat bakat, dan kepribadian.</p></div><div class="card"><h3>Screening tumbuh kembang</h3><p>Memantau perkembangan anak bersama psikolog.</p></div><div class="card"><h3>Terapi dan Montessori</h3><p>Terapi anak berkebutuhan khusus dan Montessori Program.</p></div><div class="card"><h3>Edukasi orang tua</h3><p>Psikoedukasi, Parenting Class, dan Sharing Class.</p></div></div>
+<p class="note">Informasi lengkap layanan dan pemesanan ada di website Edukasi Ceria.</p>
+</div>
+</section>
+
+<section id="panduan" data-view hidden>
+<h1 id="ph">Panduan stimulasi</h1>
+<p class="lead" id="pl">Pilih usia anak, lalu coba kegiatan yang cocok. Tandai ✓ jika sudah dicoba dan ★ untuk favorit.</p>
+<div id="padmin"></div>
+<div class="ages" id="ages" role="group" aria-label="Pilih usia anak"></div>
+<p class="sm" id="prog"></p><div class="bar" aria-hidden="true"><i id="pbar" style="width:0"></i></div>
+<div style="margin-top:14px"><button class="chip" id="favf" aria-pressed="false">★ Hanya favorit</button></div>
+<div class="card soft" id="ciri" style="margin-top:14px"></div>
+<div id="acts"></div>
+<div class="grid" style="margin-top:20px"><div class="card" id="tipsage"></div><div class="card" id="aman" style="border-left:6px solid var(--sun)"></div></div>
+<p class="note">Panduan ini bersifat umum dan edukatif. Setiap anak berkembang dengan kecepatan berbeda dan tidak menggantikan <em>screening</em> atau diagnosis. Jika Ibu/Bapak khawatir, konsultasikan dengan psikolog atau tenaga kesehatan.</p>
+</section>
+
+<section id="tips" data-view hidden>
+<h1 id="th">Tips harian</h1>
+<p class="lead" id="tl">Hal sehari-hari yang sering ditanyakan orang tua.</p>
+<div id="tadmin"></div>
+<div id="tiplist"></div>
+</section>
+
+<section id="rumah" data-view hidden>
+<h1>Di rumah bersama Edukasi Ceria</h1>
+<p class="lead">Untuk orang tua yang menitipkan atau mendampingkan anak di Edukasi Ceria.</p>
+<div class="grid">
+<div class="card"><h3>Sebelum berangkat</h3><ul><li>Pastikan anak cukup tidur dan sudah makan.</li><li>Ceritakan dengan gembira bahwa hari ini ia akan ke Edukasi Ceria.</li><li>Bawa perlengkapan yang diminta pengelola.</li><li>Catat hal yang ingin ditanyakan kepada guru atau psikolog.</li></ul></div>
+<div class="card"><h3>Sepulang dari sana</h3><ul><li>Tanyakan, “Apa yang paling seru hari ini?”</li><li>Ulangi kegiatan sederhana di rumah lewat bagian Panduan.</li><li>Catat perubahan kecil yang Ibu/Bapak lihat pada anak.</li><li>Tanyakan arahan lanjutan langsung kepada guru atau psikolog.</li></ul></div>
+</div>
+<div class="card soft" style="margin-top:14px"><h3>Ada pertanyaan?</h3><p>Untuk saran yang sesuai dengan kondisi anak, hubungi Edukasi Ceria.</p><a class="btn" id="wa" target="_blank" rel="noopener">Hubungi Edukasi Ceria</a></div>
+</section>
+
+<section id="masuk" data-view hidden>
+<div class="gate"><div class="hero"><img class="logo big" data-logo alt="Logo Edukasi Ceria" width="88" height="88"><h1>Selamat datang di Edukasi Ceria</h1><p class="lead">Masuk untuk memantau kegiatan, capaian, dan kendala anak, atau lihat panduan stimulasi tanpa masuk.</p></div><div id="gbody"></div><p style="margin-top:14px"><button class="btn alt" id="guest" style="color:var(--teal);border-color:var(--teal)">Lihat panduan tanpa masuk</button></p></div>
+</section>
+
+<section id="rekap" data-view hidden>
+<h1>Rekap anak</h1>
+<p class="lead">Ringkasan semua anak yang tercatat. Pilih anak untuk melihat riwayat dan memberi tanggapan.</p>
+<div id="rbody"></div>
+</section>
+
+<section id="pantau" data-view hidden>
+<h1>Pantau perkembangan anak</h1>
+<p class="lead">Orang tua dan admin Edukasi Ceria dapat mencatat kegiatan harian, capaian, dan kendala anak.</p>
+<div id="pbody"></div>
+<p class="note">Catatan ini untuk memantau kegiatan stimulasi dan bukan alat diagnosis. Jika ada hal yang mengkhawatirkan, konsultasikan dengan psikolog.</p>
+</section>
+</main>
+<footer>Sistem informasi <em>parenting</em> Edukasi Ceria.<div class="who">Salwa Febrina Hendri · Universitas Teuku Umar</div></footer>
+<div id="print-report"></div>
+<script>
+var ASP=[['Motorik','🏃','#e07a3f'],['Bahasa','💬','#3f7fe0'],['Kognitif','🧩','#8a5ad6'],['Sosial-emosional','💛','#d6567a']];
+var AGES=[
+{k:'0–12 bulan',ciri:['Mulai menatap wajah dan tersenyum membalas','Mengikuti benda dengan mata dan menoleh ke arah suara','Mengoceh, lalu belajar tengkurap, duduk, dan merangkak'],
+tips:['Bermain 10–15 menit lalu istirahat; perhatikan tanda bayi lelah.','Hindari memberi gawai pada bayi; interaksi langsung jauh lebih bermanfaat.'],aman:'Jauhkan benda kecil yang bisa tertelan, awasi saat tengkurap, dan tidurkan bayi terlentang.',
+acts:[[0,'Tummy time','Alas atau kain bersih','3–5 menit','Letakkan bayi tengkurap saat terjaga dan diawasi, lalu taruh mainan di depannya agar kepalanya terangkat.','Menguatkan leher, bahu, dan punggung.'],
+[0,'Meraih mainan','Mainan ringan yang aman','5 menit','Dudukkan bayi bersandar, dekatkan mainan sedikit di luar jangkauan agar ia berusaha meraih.','Melatih koordinasi mata dan tangan.'],
+[1,'Ajak ngobrol','Tidak perlu alat','Saat mandi atau ganti popok','Ceritakan apa yang sedang dilakukan, tirukan celotehnya, lalu beri jeda agar ia “menjawab”.','Dasar bahasa dan kedekatan dengan orang tua.'],
+[1,'Lagu dan buku bergambar','Buku kain atau papan','5 menit','Nyanyikan lagu sederhana dan tunjuk gambar sambil menyebut namanya.','Memperkaya kosakata dan pendengaran.'],
+[2,'Ciluk-ba','Kain kecil atau tangan','3 menit','Tutup wajah dengan kain, lalu buka sambil berkata “ba!”. Ulangi dengan ekspresi ceria.','Memahami bahwa benda tetap ada walau tak terlihat.'],
+[2,'Ikuti mainan','Mainan berwarna cerah','3 menit','Gerakkan mainan perlahan ke kiri dan kanan agar mata bayi mengikuti.','Melatih fokus dan perhatian.'],
+[3,'Tatap dan peluk','Tidak perlu alat','Saat menyusui atau menyuapi','Tatap mata bayi, tersenyum, dan peluk dengan hangat.','Membangun rasa aman dan kelekatan.'],
+[3,'Respons tangisan','Tidak perlu alat','Kapan saja','Datangi bayi dengan tenang dan bicara lembut saat ia menangis.','Bayi belajar bahwa kebutuhannya didengar.']]},
+{k:'1–2 tahun',ciri:['Mulai berdiri dan berjalan, awalnya dengan pegangan','Menunjuk benda yang diinginkan dan memahami perintah sederhana','Mengucapkan beberapa kata'],
+tips:['Ulangi kegiatan yang sama; anak belajar dari pengulangan.','Beri aturan singkat dan konsisten, hindari terlalu banyak larangan.'],aman:'Amankan benda kecil, kabel, dan tangga; awasi saat anak mulai berjalan.',
+acts:[[0,'Berdiri dan melangkah','Perabot yang kokoh','5 menit','Pegang kedua tangan anak dan ajak melangkah, lalu biarkan ia berpegangan pada perabot yang stabil.','Menguatkan kaki dan keseimbangan.'],
+[0,'Masukkan dan keluarkan','Wadah dan benda besar yang aman','5–10 menit','Ajak anak memasukkan benda ke wadah lalu menuangkannya kembali.','Melatih koordinasi tangan.'],
+[1,'Sebut nama benda','Benda di sekitar rumah','Sepanjang hari','Pegang benda, sebut namanya dengan jelas, lalu minta anak menunjuknya.','Menambah kosakata.'],
+[1,'Buku bergambar','Buku bergambar tebal','5 menit','Tunjuk gambar dan tirukan suara hewan bersama.','Menumbuhkan minat membaca dan bahasa.'],
+[2,'Menumpuk balok','Balok atau kardus kecil','5 menit','Tumpuk 2–3 balok, lalu biarkan anak merobohkannya dan mencoba sendiri.','Melatih koordinasi dan sebab-akibat.'],
+[2,'Cari mainan','Kain dan mainan','5 menit','Sembunyikan mainan di bawah kain dan minta anak mencarinya.','Melatih ingatan dan berpikir.'],
+[3,'Bermain bersama','Mainan favorit anak','10 menit','Duduk sejajar, ikuti permainan anak, dan beri pujian atas usahanya.','Rasa percaya diri dan kedekatan.'],
+[3,'Terima kasih dan melambai','Tidak perlu alat','Tiap hari','Contohkan melambai dan mengucap terima kasih, lalu ajak anak menirukan.','Dasar sopan santun dan interaksi sosial.']]},
+{k:'2–3 tahun',ciri:['Berjalan lancar, mulai berlari dan menendang bola','Menyusun kalimat dua sampai tiga kata','Ingin melakukan banyak hal sendiri'],
+tips:['Saat anak mengamuk, tetap tenang dan temani sampai reda, baru ajak bicara.','Batasi dan dampingi waktu layar bila anak menontonnya.'],aman:'Awasi saat memanjat dan bermain di luar rumah; simpan obat dan bahan pembersih.',
+acts:[[0,'Menendang bola','Bola ringan','10 menit','Letakkan bola, contohkan menendang, lalu bergantian dengan anak.','Melatih keseimbangan dan koordinasi kaki.'],
+[0,'Meremas adonan','Play dough atau adonan tepung yang aman','10 menit','Ajak anak meremas, menekan, dan membentuk bola.','Menguatkan otot jari.'],
+[1,'Tanya “ini apa?”','Benda di rumah','5 menit','Tunjuk benda, tunggu jawaban anak, lalu perluas menjadi kalimat dua sampai tiga kata.','Melatih kalimat sederhana.'],
+[1,'Lagu bergerak','Lagu anak','5 menit','Nyanyikan lagu dengan gerakan dan minta anak menirukan.','Melatih bahasa dan mengikuti arahan.'],
+[2,'Cocokkan bentuk dan warna','Benda atau kartu berwarna','10 menit','Kelompokkan benda yang warnanya sama bersama anak.','Melatih mengenal ciri benda.'],
+[2,'Puzzle besar','Puzzle 2–4 keping','10 menit','Bantu anak memasang kepingan, lalu biarkan ia mencoba sendiri.','Melatih ketekunan dan logika.'],
+[3,'Bermain bergiliran','Bola atau mainan','5–10 menit','Ucapkan “giliran kakak, giliran Ibu” saat bergantian bermain.','Melatih sabar dan berbagi.'],
+[3,'Sebut perasaan','Tidak perlu alat','Saat anak kesal atau senang','Katakan “kamu marah ya”, temani, lalu ajak tenang bersama.','Anak belajar mengenali emosi.']]},
+{k:'3–5 tahun',ciri:['Berlari, melompat, dan mulai menggunakan gunting anak','Bercerita dengan kalimat yang lebih panjang dan banyak bertanya “mengapa”','Mulai bermain peran dan bermain bersama teman'],
+tips:['Beri pujian pada usaha, bukan hanya hasil.','Siapkan rutinitas harian yang jelas agar anak merasa aman.'],aman:'Awasi penggunaan gunting dan alat gambar, serta saat bermain di luar rumah.',
+acts:[[0,'Halang rintang di rumah','Bantal, kursi, atau tali','10–15 menit','Susun rintangan aman, lalu ajak anak melompat, merangkak, dan berjalan lurus.','Melatih keseimbangan dan kekuatan.'],
+[0,'Menggunting','Gunting anak dan kertas','10 menit','Ajak menggunting garis lurus lalu lengkung dengan pengawasan.','Melatih kontrol tangan untuk menulis.'],
+[1,'Bercerita tentang hari ini','Tidak perlu alat','5–10 menit','Minta anak bercerita tentang harinya, lalu ajukan satu atau dua pertanyaan lanjutan.','Melatih bercerita dan berpikir runtut.'],
+[1,'Baca cerita bersama','Buku cerita','10 menit','Berhenti di tengah cerita dan tanya “lalu apa ya?”.','Menambah kosakata dan imajinasi.'],
+[2,'Menghitung benda','Sendok, sandal, atau kancing','5–10 menit','Hitung benda bersama, lalu minta anak mengambil sejumlah tertentu.','Mengenal angka dan jumlah.'],
+[2,'Mencocokkan kartu','Kartu gambar buatan sendiri','10 menit','Letakkan kartu terbalik dan cari pasangan gambar yang sama.','Melatih ingatan dan konsentrasi.'],
+[3,'Bermain peran','Kain atau alat dapur mainan','10–15 menit','Berpura-pura menjadi dokter atau penjual, lalu ikuti peran anak.','Melatih empati dan bahasa.'],
+[3,'Berbagi dan menunggu giliran','Mainan yang bisa dimainkan berdua','10 menit','Bermain berdua dan latih anak menunggu serta berbagi.','Melatih kesabaran dan kerja sama.']]}
+];
+var $=function(i){return document.getElementById(i)};
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+var WA='';
+var S={dob:'',done:{},fav:{}},cur=0,favOnly=false;
+try{var r=localStorage.getItem('ec');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem('ec',JSON.stringify(S))}catch(e){}}
+function grp(m){return m<12?0:m<24?1:m<36?2:3}
+function months(d){var n=new Date(),b=new Date(d);if(isNaN(b)||b>n)return -1;return (n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth()-(n.getDate()<b.getDate()?1:0)}
+function ageInfo(){
+ var m=S.dob?months(S.dob):-1;
+ if(m<0){$('agetxt').textContent=S.dob?'Tanggal lahir tidak valid.':'Isi tanggal lahir agar panduan usia yang tepat terbuka otomatis. Data hanya tersimpan di perangkat ini.';$('goage').hidden=true;return null}
+ var g=grp(m),y=Math.floor(m/12);
+ $('agetxt').textContent='Usia si kecil: '+(y?y+' tahun ':'')+(m%12)+' bulan'+(m>=60?' (di atas 5 tahun; ditampilkan panduan 3–5 tahun).':'. Panduan untuk '+AGES[g].k+'.');
+ $('goage').hidden=false;return g;
+}
+function idea(){
+ var g=ageInfo();if(g==null)g=0;var a=actsOf(g);if(!a.length){$('idea').innerHTML='<p class="sm">Belum ada kegiatan.</p>';return}var k=Math.floor(Math.random()*a.length),x=a[k].x;
+ $('idea').innerHTML='<p style="margin:0"><b>'+esc(x[1])+'</b> ('+AGES[g].k+')</p><p class="sm" style="margin:4px 0 0">'+esc(x[4])+'</p>';
+}
+function renderAges(){
+ $('ages').innerHTML=AGES.map(function(x,i){return '<button data-i="'+i+'" aria-pressed="'+(i===cur)+'">'+x.k+'</button>'}).join('');
+ var g=AGES[cur],A=actsOf(cur),adm=isAdmin(),tot=A.length,d=A.filter(function(o){return S.done[o.key]}).length;
+ $('prog').textContent='Sudah dicoba '+d+' dari '+tot+' kegiatan';$('pbar').style.width=(tot?d/tot*100:0)+'%';
+ $('ciri').innerHTML='<h3 style="margin:0 0 4px">Yang umum terlihat pada usia ini</h3><ul>'+g.ciri.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul><p class="sm">Setiap anak berkembang dengan kecepatannya sendiri.</p>';
+ var h='';
+ ASP.forEach(function(a,ai){
+  var items=A.filter(function(o){return o.x[0]===ai&&(adm||!favOnly||S.fav[o.key])});
+  if(!items.length)return;
+  h+='<div class="asp" style="color:'+a[2]+'">'+a[1]+' '+a[0]+'</div>';
+  items.forEach(function(o){var id=o.key,x=o.x;
+   h+='<details class="act" style="--c:'+a[2]+'"><summary><span>'+esc(x[1])+'</span><span>'+(adm?'<button class="ic" data-ha="'+o.hk+'" data-cu="'+(o.custom?1:0)+'" aria-label="'+(o.custom?'Hapus':'Sembunyikan')+' kegiatan '+esc(x[1])+'">'+(o.custom?'Hapus':'Sembunyikan')+'</button>':'<button class="ic" data-d="'+id+'" aria-pressed="'+!!S.done[id]+'" aria-label="Sudah dicoba: '+esc(x[1])+'">✓</button> <button class="ic" data-f="'+id+'" aria-pressed="'+!!S.fav[id]+'" aria-label="Favorit: '+esc(x[1])+'">★</button>')+'</span></summary><dl><dt>Alat</dt><dd>'+esc(x[2])+'</dd><dt>Durasi</dt><dd>'+esc(x[3])+'</dd><dt>Cara</dt><dd>'+esc(x[4])+'</dd><dt>Manfaat</dt><dd>'+esc(x[5])+'</dd></dl></details>'});
+ });
+ $('acts').innerHTML=h||'<p class="sm">'+(adm?'Belum ada kegiatan pada usia ini.':'Belum ada favorit pada usia ini.')+'</p>';renderPadmin();
+ $('tipsage').innerHTML='<h3>Tips untuk orang tua</h3><ul>'+g.tips.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>';
+ $('aman').innerHTML='<h3>Perhatikan keamanan</h3><p style="margin:0">'+esc(g.aman)+'</p>';
+}
+function route(f){
+ var h=typeof f==='string'?f:curView(),u=user(),pub=['beranda','panduan','tips','rumah'];
+ if(['beranda','panduan','tips','rumah','pantau','rekap','masuk'].indexOf(h)<0)h='beranda';
+ if(!u&&!guest())h='masuk';
+ else if(!u&&(h==='pantau'||h==='rekap'))h='masuk';
+ else if(u&&h==='masuk')h='beranda';
+ else if(u&&h==='rekap'&&u.role!=='admin')h='pantau';
+ VIEW=h;
+ if(('#'+h)!==(location.hash||'#beranda'))setHash(h);
+ [].forEach.call(document.querySelectorAll('[data-view]'),function(s){s.hidden=s.id!==h});
+ buildNav();
+ if(h==='panduan'&&u&&u.role==='ortu'&&!P.aged){var k0=kids(u)[0];if(k0&&months(k0.dob)>=0)cur=grp(months(k0.dob));P.aged=true}
+ [].forEach.call(document.querySelectorAll('nav a'),function(a){if(a.dataset.r===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ renderAll();window.scrollTo(0,0);
+}
+$('ages').addEventListener('click',function(e){var b=e.target.closest('button');if(b){cur=+b.dataset.i;renderAges()}});
+$('acts').addEventListener('click',function(e){var b=e.target.closest('.ic');if(!b)return;e.preventDefault();e.stopPropagation();if(b.dataset.ha){if(!isAdmin())return;if(b.dataset.cu==='1')DB.act=DB.act.filter(function(c){return c.id!==b.dataset.ha});else DB.hideAct.push(b.dataset.ha);dbSave();renderAges();return}var k=b.dataset.d?'done':'fav',id=b.dataset.d||b.dataset.f;S[k][id]=!S[k][id];save();var open=[].map.call(document.querySelectorAll('.act[open] summary span:first-child'),function(s){return s.textContent});renderAges();[].forEach.call(document.querySelectorAll('.act'),function(d){if(open.indexOf(d.querySelector('summary span').textContent)>=0)d.open=true})});
+$('favf').onclick=function(){favOnly=!favOnly;this.setAttribute('aria-pressed',favOnly);renderAges()};
+$('dob').value=S.dob||'';$('dob').max=new Date().toISOString().slice(0,10);
+$('dob').onchange=function(){S.dob=this.value;save();var g=ageInfo();if(g!=null)cur=g;idea();renderAges()};
+$('more').onclick=idea;
+$('goage').onclick=function(){var g=ageInfo();if(g!=null){cur=g;renderAges()}};
+var msg='Assalamualaikum, saya orang tua dari anak yang dititipkan di Edukasi Ceria dan ingin bertanya tentang tumbuh kembang anak saya.';
+$('wa').href=WA?'https://wa.me/'+WA+'?text='+encodeURIComponent(msg):'https://edukasiceria.vercel.app';
+window.addEventListener('hashchange',route);
+/* ===== Pemantauan anak ===== */
+var DBK='ec_db',SK='ec_sess',DB={users:[],anak:[],cat:[],act:[],hideAct:[],tips:[],hideTip:[]},P={tab:'masuk',role:'ortu',anak:null,msg:'',err:false};
+function dbLoad(){try{var r=localStorage.getItem(DBK);if(r)DB=Object.assign({users:[],anak:[],cat:[],act:[],hideAct:[],tips:[],hideTip:[]},JSON.parse(r))}catch(e){}}
+function dbSave(){try{localStorage.setItem(DBK,JSON.stringify(DB))}catch(e){}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function sha(t){if(window.crypto&&crypto.subtle){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('ec:'+t)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}return Promise.resolve('p:'+t)}
+var SESS=null,GUEST=false,SESSSET=false;
+function user(){var id=SESS;if(!SESSSET){try{id=localStorage.getItem(SK)}catch(e){}}return DB.users.filter(function(u){return u.id===id})[0]||null}
+function setSess(id){SESS=id;SESSSET=true;try{if(id)localStorage.setItem(SK,id);else localStorage.removeItem(SK)}catch(e){}}
+function kids(u){return u.role==='admin'?DB.anak:DB.anak.filter(function(a){return a.pid===u.id})}
+var HASIL=[['berhasil','✅ Berhasil'],['sebagian','🟡 Sebagian'],['belum','❌ Belum berhasil']];
+function hl(k){return HASIL.filter(function(h){return h[0]===k})[0][1]}
+function pad(n){return ('0'+n).slice(-2)}
+function today(){var n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate())}
+function fmt(d){var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+function pname(id){var u=DB.users.filter(function(x){return x.id===id})[0];return u?u.nama:'-'}
+function umur(d){var m=months(d);if(m<0)return '-';var y=Math.floor(m/12);return (y?y+' th ':'')+(m%12)+' bln'}
+function seedAdmin(){if(DB.users.some(function(u){return u.role==='admin'}))return Promise.resolve();return sha('ceria123').then(function(h){DB.users.push({id:uid(),nama:'Admin Edukasi Ceria',username:'admin',hash:h,role:'admin'});dbSave()})}
+function summ(id,fr,to){
+ var c=DB.cat.filter(function(x){return x.aid===id&&(!fr||x.tgl>=fr)&&(!to||x.tgl<=to)}),r={n:c.length,b:0,s:0,k:0,asp:[],warn:[],week:0};
+ c.forEach(function(x){if(x.hasil==='berhasil')r.b++;else if(x.hasil==='sebagian')r.s++;else r.k++});
+ ASP.forEach(function(a,i){var q=c.filter(function(x){return x.asp===i});r.asp.push({n:q.length,b:q.filter(function(x){return x.hasil==='berhasil'}).length})});
+ var cnt={};c.forEach(function(x){if(x.hasil==='belum')cnt[x.keg]=(cnt[x.keg]||0)+1});
+ Object.keys(cnt).forEach(function(k){if(cnt[k]>=2)r.warn.push('Kegiatan “'+k+'” belum berhasil '+cnt[k]+' kali. Coba ulangi dengan cara yang lebih sederhana atau tanyakan kepada psikolog.')});
+ r.asp.forEach(function(a,i){if(a.n>=3&&a.b/a.n<.5)r.warn.push('Aspek '+ASP[i][0]+' baru berhasil '+a.b+' dari '+a.n+' kegiatan. Perbanyak stimulasi pada aspek ini.')});
+ var days={},lim=new Date();lim.setDate(lim.getDate()-6);var ls=lim.getFullYear()+'-'+pad(lim.getMonth()+1)+'-'+pad(lim.getDate());
+ c.forEach(function(x){if(x.tgl>=ls)days[x.tgl]=1});r.week=Object.keys(days).length;return r;
+}
+function authHtml(){
+ var m=P.msg?'<div class="msg'+(P.err?' err':'')+'" role="status">'+esc(P.msg)+'</div>':'';
+ var t=P.tab==='daftar';
+ var h='<div class="ages" role="group" aria-label="Masuk atau daftar"><button data-pt="masuk" aria-pressed="'+!t+'">Masuk</button><button data-pt="daftar" aria-pressed="'+t+'">Daftar</button></div>'+m;
+ if(!t)h+='<form id="fmasuk" class="card"><div class="row field"><div><label for="lu">Nama pengguna</label><input id="lu" required autocomplete="username"></div><div><label for="lp">Kata sandi</label><input id="lp" type="password" required autocomplete="current-password"></div></div><button class="btn" type="button" data-go="fmasuk">Masuk</button><p class="sm">Orang tua dan admin masuk di sini. Belum punya akun? Pilih “Daftar”.</p></form>';
+ else h+='<form id="fdaftar" class="card"><div class="row field"><div><label for="dn">Nama lengkap</label><input id="dn" required></div><div><label for="du">Nama pengguna</label><input id="du" required pattern="[A-Za-z0-9_.]{3,}" title="Minimal 3 karakter: huruf, angka, titik, atau garis bawah" autocomplete="username"></div><div><label for="dp">Kata sandi (minimal 6 karakter)</label><input id="dp" type="password" required minlength="6" autocomplete="new-password"></div></div><button class="btn" type="button" data-go="fdaftar">Daftar sebagai orang tua</button></form>';
+ return h;
+}
+function actOptions(a){
+ var m=months(a.dob),g=m<0?0:grp(m),h='';
+ ASP.forEach(function(s,si){h+='<optgroup label="'+s[1]+' '+s[0]+'">'+actsOf(g).map(function(o){return o.x[0]===si?'<option value="'+g+'|'+o.i+'">'+esc(o.x[1])+'</option>':''}).join('')+'</optgroup>'});
+ return h;
+}
+function dashHtml(u){
+ var ks=kids(u),admin=u.role==='admin',h='';
+ if(!ks.some(function(k){return k.id===P.anak}))P.anak=ks[0]?ks[0].id:null;
+ h+='<div class="card soft" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center"><div><b>'+esc(u.nama)+'</b> <span class="tag">'+(admin?'Admin':'Orang tua')+'</span></div><div><button class="btn alt sm2" data-act="keluar" style="color:var(--teal);border-color:var(--teal)">Keluar</button></div></div>';
+ h+=P.msg?'<div class="msg'+(P.err?' err':'')+'" role="status">'+esc(P.msg)+'</div>':'';
+ var parents=DB.users.filter(function(x){return x.role==='ortu'});
+ if(admin)h+='<details class="tip"'+(ks.length?'':' open')+'><summary>➕ Tambah data anak</summary><form id="fanak"><div class="row field">'+(admin?'<div><label for="ap">Orang tua</label><select id="ap" required>'+(parents.length?parents.map(function(p){return '<option value="'+p.id+'">'+esc(p.nama)+'</option>'}).join(''):'<option value="">Belum ada orang tua terdaftar</option>')+'</select></div>':'')+'<div><label for="an">Nama anak</label><input id="an" required></div><div><label for="ad">Tanggal lahir</label><input type="date" id="ad" required max="'+today()+'"></div></div><button class="btn" type="button" data-go="fanak">Simpan data anak</button></form></details>';
+ if(!ks.length){return h+(admin?'<p class="sm">Belum ada data anak. Tambahkan data anak untuk mulai mencatat.</p>':'<div class="card soft"><p style="margin:0">Data anak Anda belum dihubungkan ke akun ini. Hubungi admin Edukasi Ceria agar kegiatan dan capaian anak dapat dilihat di sini.</p></div>')}
+ var a=ks.filter(function(k){return k.id===P.anak})[0],s=summ(a.id);
+ h+='<div class="ages" role="group" aria-label="Pilih anak">'+ks.map(function(k){return '<button data-ak="'+k.id+'" aria-pressed="'+(k.id===a.id)+'">'+esc(k.nama)+(admin?' <small>('+esc(pname(k.pid))+')</small>':'')+'</button>'}).join('')+'</div>';
+ h+='<p class="sm">'+esc(a.nama)+' · usia '+umur(a.dob)+' · lahir '+fmt(a.dob)+'</p>';
+ var pc=function(x,n){return n?Math.round(x/n*100)+'%':'-'};
+ h+='<div class="stats"><div class="stat"><b>'+s.n+'</b>Kegiatan tercatat</div><div class="stat"><b>'+pc(s.b,s.n)+'</b>Berhasil</div><div class="stat"><b>'+s.s+'</b>Sebagian</div><div class="stat"><b>'+s.k+'</b>Belum berhasil</div><div class="stat"><b>'+s.week+'/7</b>Hari dicatat (7 hari)</div></div>';
+ h+='<h2>Capaian per aspek</h2>'+ASP.map(function(x,i){var q=s.asp[i];return '<div class="aspbar"><span style="color:'+x[2]+';font-weight:800">'+x[1]+' '+x[0]+'</span><div class="bar" aria-hidden="true"><i style="width:'+(q.n?q.b/q.n*100:0)+'%;background:'+x[2]+'"></i></div><span class="sm">'+q.b+'/'+q.n+'</span></div>'}).join('');
+ if(s.warn.length)h+='<div class="card warn" style="margin-top:14px"><h3>Perlu perhatian</h3><ul>'+s.warn.map(function(w){return '<li>'+esc(w)+'</li>'}).join('')+'</ul></div>';
+ if(admin)h+='<h2>Catat kegiatan</h2><form id="fcat" class="card"><div class="row field"><div><label for="ct">Tanggal</label><input type="date" id="ct" value="'+today()+'" max="'+today()+'" required></div><div><label for="ck">Kegiatan dari panduan</label><select id="ck"><option value="">— pilih kegiatan —</option>'+actOptions(a)+'</select></div><div><label for="cx">Atau tulis kegiatan sendiri</label><input id="cx" placeholder="Contoh: mengancingkan baju"></div><div><label for="ca">Aspek (untuk kegiatan sendiri)</label><select id="ca">'+ASP.map(function(x,i){return '<option value="'+i+'">'+x[1]+' '+x[0]+'</option>'}).join('')+'</select></div><div><label>Hasil</label><div class="radios">'+HASIL.map(function(x,i){return '<label><input type="radio" name="ch" value="'+x[0]+'"'+(i===0?' checked':'')+'><span>'+x[1]+'</span></label>'}).join('')+'</div></div><div><label for="cn">Catatan capaian atau kendala</label><textarea id="cn" placeholder="Apa yang sudah bisa dilakukan, atau apa yang membuat anak belum berhasil?"></textarea></div></div><button class="btn" type="button" data-go="fcat">Simpan catatan</button></form>';
+ var c=DB.cat.filter(function(x){return x.aid===a.id}).sort(function(x,y){return x.tgl<y.tgl?1:x.tgl>y.tgl?-1:y.t-x.t});
+ h+='<h2>Riwayat</h2>'+(c.length?'<div class="tblw"><table class="tbl"><thead><tr><th>Tanggal</th><th>Kegiatan</th><th>Hasil</th><th>Catatan</th><th>Oleh</th><th></th></tr></thead><tbody>'+c.map(function(x){return '<tr><td>'+fmt(x.tgl)+'</td><td>'+ASP[x.asp][1]+' '+esc(x.keg)+'</td><td>'+hl(x.hasil)+'</td><td>'+esc(x.cat||'-')+(x.tgp?'<div class="tg">💬 Admin: '+esc(x.tgp)+'</div>':'')+(u.role==='admin'?'<details><summary class="sm">Tanggapi</summary><textarea style="width:100%" aria-label="Tanggapan admin">'+esc(x.tgp||'')+'</textarea><button class="btn sm2" data-tgs="'+x.id+'">Simpan tanggapan</button></details>':'')+'</td><td>'+esc(x.oleh)+'</td><td>'+(admin?'<button class="btn dng sm2" data-dc="'+x.id+'" aria-label="Hapus catatan '+esc(x.keg)+'">Hapus</button>':'')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="sm">Belum ada catatan untuk anak ini.</p>');
+ h+='<div class="card soft" style="margin-top:16px"><h3 style="margin:0 0 4px">🖨️ Laporan perkembangan (cetak / PDF)</h3><p class="sm" style="margin:0 0 10px">Pilih periode (kosongkan untuk semua catatan), lalu di jendela cetak pilih “Simpan sebagai PDF”.</p><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end"><div><label for="rf">Dari</label><input type="date" id="rf"></div><div><label for="rt">Sampai</label><input type="date" id="rt" max="'+today()+'"></div><button class="btn" type="button" data-act="pdf" style="margin:0">Cetak laporan (PDF)</button></div></div>';
+ h+='<p style="margin-top:16px"><button class="btn alt sm2" data-act="csv" style="color:var(--teal);border-color:var(--teal)">Unduh riwayat (CSV)</button> '+(admin?'<button class="btn dng sm2" data-da="'+a.id+'">Hapus data anak ini</button>':'')+'</p>';
+ if(admin)h+='<p class="sm">Terdaftar: '+parents.length+' orang tua, '+DB.anak.length+' anak, '+DB.cat.length+' catatan.</p>';
+ return h;
+}
+function guest(){if(GUEST)return true;try{return sessionStorage.getItem('ec_guest')==='1'}catch(e){return false}}
+function setGuest(v){GUEST=!!v;try{if(v)sessionStorage.setItem('ec_guest','1');else sessionStorage.removeItem('ec_guest')}catch(e){}}
+var VIEW='beranda';
+function curView(){return (location.hash||'#beranda').slice(1)}
+function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){try{location.hash=h}catch(_){}}}
+
+var TIPS=[{id:'t0',j:'😴 Rutinitas tidur',i:'Buat jam tidur yang sama setiap hari, redupkan lampu, dan lakukan kegiatan tenang seperti membaca buku atau bernyanyi pelan sebelum tidur.'},
+{id:'t1',j:'🍚 Waktu makan',i:'Ajak anak makan bersama keluarga, kenalkan makanan baru sedikit demi sedikit, dan hindari memaksa. Suasana yang tenang membuat anak lebih mau mencoba.'},
+{id:'t2',j:'😤 Saat anak tantrum',i:'Tetap tenang, pastikan anak aman, dan temani. Akui perasaannya (“Kamu kesal ya”), lalu ajak bicara setelah ia reda.'},
+{id:'t3',j:'📱 Penggunaan gawai',i:'Hindari gawai untuk bayi. Pada anak 2–5 tahun, batasi sekitar satu jam sehari, pilih tontonan yang sesuai usia, dan dampingi anak.'},
+{id:'t4',j:'🗣️ Memuji dengan tepat',i:'Puji usaha dan prosesnya, misalnya “Kamu sudah berusaha menyusun balok itu”, bukan hanya hasil akhirnya.'}];
+function isAdmin(){var u=user();return !!u&&u.role==='admin'}
+function actsOf(g){
+ var r=[];AGES[g].acts.forEach(function(x,i){var k=g+'-'+i;if(DB.hideAct.indexOf('b'+k)<0)r.push({x:x,i:'b'+i,key:k,hk:'b'+k,custom:false})});
+ DB.act.forEach(function(c){if(c.g===g)r.push({x:[c.asp,c.nama,c.alat,c.dur,c.cara,c.man],i:c.id,key:c.id,hk:c.id,custom:true})});
+ return r;
+}
+function tipsAll(){return TIPS.filter(function(t){return DB.hideTip.indexOf(t.id)<0}).map(function(t){return {id:t.id,j:t.j,i:t.i,custom:false}}).concat(DB.tips.map(function(t){return {id:t.id,j:t.j,i:t.i,custom:true}}))}
+function renderTips(){
+ var adm=isAdmin();
+ $('th').textContent=adm?'Kelola tips harian':'Tips harian';
+ $('tl').textContent=adm?'Tambah atau hapus tips yang dibaca orang tua.':'Hal sehari-hari yang sering ditanyakan orang tua.';
+ $('tadmin').innerHTML=adm?'<details class="tip"><summary>➕ Tambah tips baru</summary><form id="ftip"><div class="row field"><div><label for="tj">Judul</label><input id="tj" required placeholder="Contoh: 🚿 Waktu mandi"></div><div><label for="ti">Isi tips</label><textarea id="ti" required></textarea></div></div><button class="btn" type="button" data-go="ftip">Simpan tips</button></form></details>'+(DB.hideTip.length?'<p><button class="btn alt sm2" data-act="showtips" style="color:var(--teal);border-color:var(--teal)">Tampilkan kembali '+DB.hideTip.length+' tips yang disembunyikan</button></p>':''):'';
+ $('tiplist').innerHTML=tipsAll().map(function(t){return '<details class="tip"><summary>'+esc(t.j)+'</summary><p>'+esc(t.i)+'</p>'+(adm?'<p><button class="btn dng sm2" data-dt="'+t.id+'" data-cu="'+(t.custom?1:0)+'">'+(t.custom?'Hapus tips':'Sembunyikan tips')+'</button></p>':'')+'</details>'}).join('')||'<p class="sm">Belum ada tips.</p>';
+}
+function renderPadmin(){
+ var adm=isAdmin();
+ $('ph').textContent=adm?'Kelola panduan stimulasi':'Panduan stimulasi';
+ $('pl').textContent=adm?'Tambah, sembunyikan, atau hapus kegiatan yang dibaca orang tua. Pilih usia untuk melihat isinya.':'Pilih usia anak, lalu coba kegiatan yang cocok. Tandai ✓ jika sudah dicoba dan ★ untuk favorit.';
+ $('prog').hidden=adm;$('pbar').parentNode.hidden=adm;$('favf').parentNode.hidden=adm;
+ $('padmin').innerHTML=adm?'<details class="tip"><summary>➕ Tambah kegiatan baru</summary><form id="fact"><div class="row field"><div><label for="xg">Kelompok usia</label><select id="xg">'+AGES.map(function(a,i){return '<option value="'+i+'"'+(i===cur?' selected':'')+'>'+a.k+'</option>'}).join('')+'</select></div><div><label for="xa">Aspek</label><select id="xa">'+ASP.map(function(a,i){return '<option value="'+i+'">'+a[1]+' '+a[0]+'</option>'}).join('')+'</select></div><div><label for="xn">Nama kegiatan</label><input id="xn" required></div><div><label for="xl">Alat dan bahan</label><input id="xl" required placeholder="Tidak perlu alat"></div><div><label for="xd">Durasi</label><input id="xd" required placeholder="5–10 menit"></div><div><label for="xc">Cara</label><textarea id="xc" required></textarea></div><div><label for="xm">Manfaat</label><input id="xm" required></div></div><button class="btn" type="button" data-go="fact">Simpan kegiatan</button></form></details>'+(DB.hideAct.length?'<p><button class="btn alt sm2" data-act="showacts" style="color:var(--teal);border-color:var(--teal)">Tampilkan kembali '+DB.hideAct.length+' kegiatan yang disembunyikan</button></p>':''):'';
+}
+function renderHome(){
+ var u=user(),sc=$('shortcut'),pub=$('pubhome');
+ if(!u){sc.innerHTML='';pub.hidden=false;return}
+ var pc=function(x,n){return n?Math.round(x/n*100)+'%':'-'},h;
+ if(u.role==='admin'){
+  pub.hidden=true;
+  var ps=DB.users.filter(function(x){return x.role==='ortu'}),rows=DB.anak.map(function(k){return {k:k,s:summ(k.id)}}),n7=rows.filter(function(r){return r.s.week}).length,att=rows.filter(function(r){return r.s.warn.length});
+  h='<h1>Dasbor admin</h1><p class="lead">Halo, '+esc(u.nama)+'. Ringkasan seluruh anak di Edukasi Ceria.</p><div class="stats"><div class="stat"><b>'+ps.length+'</b>Orang tua</div><div class="stat"><b>'+DB.anak.length+'</b>Anak</div><div class="stat"><b>'+DB.cat.length+'</b>Catatan</div><div class="stat"><b>'+n7+'</b>Anak dicatat 7 hari ini</div><div class="stat"><b>'+att.length+'</b>Perlu perhatian</div></div>';
+  h+='<h2>Anak yang perlu perhatian</h2>'+(att.length?'<div class="grid">'+att.slice(0,6).map(function(r){return '<div class="card warn"><h3>'+esc(r.k.nama)+'</h3><p class="sm" style="margin:0 0 6px">Orang tua: '+esc(pname(r.k.pid))+'</p><ul>'+r.s.warn.slice(0,2).map(function(w){return '<li>'+esc(w)+'</li>'}).join('')+'</ul><button class="btn sm2" style="margin-top:8px" data-open="'+r.k.id+'">Buka riwayat</button></div>'}).join('')+'</div>':'<p class="sm">Belum ada anak yang perlu perhatian.</p>');
+  h+='<h2>Kelola</h2><div class="grid"><div class="card"><h3>Rekap Anak</h3><p>Lihat semua anak dan beri tanggapan.</p><a class="btn" href="#rekap">Buka rekap</a></div><div class="card"><h3>Panduan</h3><p>Tambah atau sembunyikan kegiatan stimulasi.</p><a class="btn" href="#panduan">Kelola panduan</a></div><div class="card"><h3>Tips Harian</h3><p>Tambah atau hapus tips untuk orang tua.</p><a class="btn" href="#tips">Kelola tips</a></div></div>';
+ }else{
+  pub.hidden=false;var ks=kids(u);
+  h='<div class="card soft" style="margin-bottom:14px"><h3>Halo, '+esc(u.nama)+'</h3>'+(ks.length?ks.map(function(k){var s=summ(k.id);return '<div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)"><div><b>'+esc(k.nama)+'</b> <span class="sm">· '+umur(k.dob)+' · '+s.n+' catatan · '+pc(s.b,s.n)+' berhasil'+(s.warn.length?' · ⚠️ ada yang perlu diperhatikan':'')+'</span></div><button class="btn sm2" data-open="'+k.id+'">Lihat perkembangan</button></div>'}).join(''):'<p style="margin:0">Data anak Anda belum dihubungkan ke akun ini. Hubungi admin Edukasi Ceria agar kegiatan dan capaian anak dapat dilihat di sini.</p>')+'</div>';
+ }
+ sc.innerHTML=h;
+}
+function renderPantau(){var u=user();if(!u)return;var ld=document.querySelector('#pantau .lead');if(ld)ld.textContent=u.role==='admin'?'Catat kegiatan harian, capaian, dan kendala anak. Orang tua dapat melihatnya di akun masing-masing.':'Lihat kegiatan harian, capaian, dan kendala anak yang dicatat oleh admin Edukasi Ceria.';$('pbody').innerHTML=dashHtml(u)}
+function renderGate(){$('gbody').innerHTML=authHtml()}
+function rekapHtml(){
+ var ks=DB.anak,ps=DB.users.filter(function(x){return x.role==='ortu'}),n7=0,rows=ks.map(function(k){var s=summ(k.id);if(s.n&&s.week)n7++;return {k:k,s:s}});
+ rows.sort(function(a,b){return (b.s.warn.length-a.s.warn.length)||(b.s.n-a.s.n)});
+ var h='<div class="stats"><div class="stat"><b>'+ps.length+'</b>Orang tua</div><div class="stat"><b>'+ks.length+'</b>Anak</div><div class="stat"><b>'+DB.cat.length+'</b>Catatan</div><div class="stat"><b>'+n7+'</b>Anak dicatat 7 hari ini</div><div class="stat"><b>'+rows.filter(function(r){return r.s.warn.length}).length+'</b>Perlu perhatian</div></div>';
+ if(!rows.length)return h+'<p class="sm">Belum ada data anak. Orang tua dapat mendaftar dari layar masuk, atau tambahkan anak lewat menu Pantau Anak.</p>';
+ h+='<div class="tblw"><table class="tbl rk"><thead><tr><th>Anak</th><th>Orang tua</th><th>Usia</th><th>Catatan</th><th>Berhasil</th><th>Belum</th><th>Perhatian</th><th></th></tr></thead><tbody>'+rows.map(function(r){var k=r.k,s=r.s;return '<tr'+(s.warn.length?' class="att"':'')+'><td>'+esc(k.nama)+'</td><td>'+esc(pname(k.pid))+'</td><td>'+umur(k.dob)+'</td><td>'+s.n+'</td><td>'+(s.n?Math.round(s.b/s.n*100)+'%':'-')+'</td><td>'+s.k+'</td><td>'+(s.warn.length?'⚠️ '+s.warn.length:'-')+'</td><td><button class="btn sm2" data-open="'+k.id+'">Buka</button></td></tr>'}).join('')+'</tbody></table></div>';
+ return h;
+}
+function renderRekap(){var u=user();if(u&&u.role==='admin')$('rbody').innerHTML=rekapHtml()}
+function renderAll(){var v=VIEW;if(v==='beranda')renderHome();else if(v==='tips')renderTips();else if(v==='panduan')renderAges();if(v==='masuk')renderGate();else if(v==='rekap')renderRekap();else if(v==='pantau')renderPantau()}
+function flash(m,e){P.msg=m;P.err=!!e;renderAll();P.msg='';P.err=false}
+function go(h){try{location.hash=h}catch(e){}route(h)}
+function goHome(u){go('beranda')}
+function buildNav(){
+ var u=user(),n=$('nav'),it;
+ if(u)it=u.role==='admin'?[['beranda','Beranda'],['rekap','Rekap Anak'],['pantau','Pantau Anak'],['panduan','Panduan'],['tips','Tips Harian']]:[['beranda','Beranda'],['panduan','Panduan'],['tips','Tips Harian'],['rumah','Di Rumah'],['pantau','Pantau Anak']];
+ else if(guest())it=[['beranda','Beranda'],['panduan','Panduan'],['tips','Tips Harian'],['rumah','Di Rumah'],['masuk','Masuk']];
+ else it=[];
+ n.innerHTML=it.map(function(x){return '<a href="#'+x[0]+'" data-r="'+x[0]+'">'+x[1]+'</a>'}).join('')+(u?'<a href="#masuk" data-r="out" id="out">Keluar ('+esc(u.nama.split(' ')[0])+')</a>':'');
+ n.hidden=!it.length;
+
+}
+var LOGO='data:image/jpeg;base64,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';
+[].forEach.call(document.querySelectorAll('img[data-logo]'),function(i){i.src=LOGO});$('fav').href=LOGO;
+function printReport(a,fr,to){
+ if(fr&&to&&fr>to){var tt=fr;fr=to;to=tt}
+ var s=summ(a.id,fr,to),m=months(a.dob),g=m<0?0:grp(m),pc=function(x,n){return n?Math.round(x/n*100)+'%':'-'};
+ var c=DB.cat.filter(function(x){return x.aid===a.id&&(!fr||x.tgl>=fr)&&(!to||x.tgl<=to)}).sort(function(x,y){return x.tgl<y.tgl?-1:x.tgl>y.tgl?1:x.t-y.t});
+ var per=(fr||to)?(fr?fmt(fr):'awal')+' s.d. '+fmt(to||today()):'Semua catatan';
+ var rate=s.asp.map(function(q){return q.n?q.b/q.n:-1}),bi=-1,wi=0;
+ rate.forEach(function(r,i){if(r>0&&(bi<0||r>rate[bi]))bi=i;if(r<rate[wi])wi=i});
+ var low=s.n&&rate[wi]<.8;
+ var txt=s.n?'Pada periode ini tercatat '+s.n+' kegiatan dengan '+pc(s.b,s.n)+' berhasil sepenuhnya.'+(bi>=0?' Aspek yang paling menonjol: '+ASP[bi][0]+'.':'')+(low?' Aspek yang perlu lebih banyak stimulasi: '+ASP[wi][0]+(rate[wi]<0?' (belum ada catatan)':'')+'.':' Pertahankan rutinitas stimulasi yang sudah berjalan.'):'Belum ada catatan kegiatan pada periode ini.';
+ var sg=low?actsOf(g).filter(function(o){return o.x[0]===wi}).slice(0,2):[];
+ var h='<div class="rp-head"><img src="'+LOGO+'" alt=""><div><div class="rp-org">Edukasi Ceria</div><div class="rp-sub">Layanan Psikologi dan Panduan Stimulasi Anak · Drien Rampak, Aceh Barat</div></div></div><h1>Laporan Perkembangan Anak</h1>';
+ h+='<table class="rp-id"><tr><td>Nama anak</td><td>'+esc(a.nama)+'</td><td>Orang tua</td><td>'+esc(pname(a.pid))+'</td></tr><tr><td>Tanggal lahir</td><td>'+fmt(a.dob)+'</td><td>Usia</td><td>'+umur(a.dob)+'</td></tr><tr><td>Periode laporan</td><td>'+per+'</td><td>Tanggal cetak</td><td>'+fmt(today())+'</td></tr></table>';
+ h+='<h2>Ringkasan</h2><div class="rp-stats"><div><b>'+s.n+'</b>Kegiatan tercatat</div><div><b>'+pc(s.b,s.n)+'</b>Berhasil</div><div><b>'+s.s+'</b>Sebagian</div><div><b>'+s.k+'</b>Belum berhasil</div></div>';
+ h+='<h2>Capaian per aspek</h2>'+ASP.map(function(x,i){var q=s.asp[i];return '<div class="rp-asp"><span style="font-weight:700;color:'+x[2]+'">'+x[0]+'</span><div class="rp-bar"><i style="width:'+(q.n?q.b/q.n*100:0)+'%;background:'+x[2]+'"></i></div><span>'+q.b+'/'+q.n+'</span></div>'}).join('');
+ h+='<h2>Kesimpulan</h2><div class="rp-box">'+esc(txt)+'</div>';
+ if(s.warn.length)h+='<h2>Perlu perhatian</h2><div class="rp-box rp-warn"><ul>'+s.warn.map(function(w){return '<li>'+esc(w)+'</li>'}).join('')+'</ul></div>';
+ if(sg.length)h+='<h2>Saran kegiatan di rumah</h2><ul>'+sg.map(function(o){return '<li><b>'+esc(o.x[1])+'</b> ('+esc(o.x[3])+'). '+esc(o.x[4])+'</li>'}).join('')+'</ul>';
+ h+='<h2>Riwayat kegiatan</h2>'+(c.length?'<table class="rp-t"><thead><tr><th>Tanggal</th><th>Kegiatan</th><th>Hasil</th><th>Catatan</th></tr></thead><tbody>'+c.map(function(x){return '<tr><td>'+fmt(x.tgl)+'</td><td>'+esc(ASP[x.asp][0])+': '+esc(x.keg)+'</td><td>'+hl(x.hasil)+'</td><td>'+esc(x.cat||'-')+(x.tgp?'<br><i>Tanggapan: '+esc(x.tgp)+'</i>':'')+'</td></tr>'}).join('')+'</tbody></table>':'<p>Belum ada catatan pada periode ini.</p>');
+ h+='<div class="rp-sign"><div>Orang tua / wali<span>'+esc(pname(a.pid))+'</span></div><div>Pengelola Edukasi Ceria<span>&nbsp;</span></div></div>';
+ h+='<p class="rp-foot">Laporan ini memantau kegiatan stimulasi dan bukan alat diagnosis. Jika ada hal yang mengkhawatirkan, konsultasikan dengan psikolog.</p>';
+ RD={a:a,s:s,c:c,per:per,txt:txt,sg:sg};var box=$('print-report');RPT.ot=RPT.ot||document.title;
+ box.innerHTML='<div class="rp-in"><div class="rp-tool"><button class="btn" type="button" data-rp="pdf">⬇️ Unduh PDF</button><button class="btn" type="button" data-rp="print" style="background:#e8f1ef">🖨️ Cetak</button><button class="btn" type="button" data-rp="close" style="background:#e8f1ef">Tutup</button><span>Tombol “Unduh PDF” langsung membuat file PDF tanpa jendela cetak.</span></div>'+h+'</div>';
+ document.title='Laporan-'+a.nama.replace(/\W+/g,'-')+'-'+today();box.classList.add('show');box.scrollTop=0;
+}
+var RD=null;
+function pdfReport(){
+ if(!RD)return;var d=RD,a=d.a,s=d.s,W=595,H=842,M=44,pages=[],cur=null,y=0,TEAL='0.059 0.357 0.357';
+ var clean=function(t){return String(t==null?'':t).replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,'-').replace(/·/g,'-').replace(/→/g,'>').replace(/[^\x20-\x7E\xA0-\xFF]/g,'?')};
+ var pe=function(t){return clean(t).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')};
+ var wd=function(t,z,b){return clean(t).length*z*(b?.57:.53)};
+ var wrap=function(t,w,z,b){var o=[],ln='';clean(t).split(/\s+/).forEach(function(x){var tt=ln?ln+' '+x:x;if(wd(tt,z,b)>w&&ln){o.push(ln);ln=x}else ln=tt});if(ln)o.push(ln);return o.length?o:['']};
+ var np=function(){cur=[];pages.push(cur);y=M},need=function(h){if(y+h>H-M)np()};
+ var T=function(t,x,yy,z,b,c){cur.push('BT /'+(b?'F2':'F1')+' '+z+' Tf '+(c||'0.07 0.07 0.07')+' rg 1 0 0 1 '+x.toFixed(1)+' '+(H-yy).toFixed(1)+' Tm ('+pe(t)+') Tj ET')};
+ var R=function(x,yy,w,h,c){cur.push(c+' rg '+x.toFixed(1)+' '+(H-yy-h).toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1)+' re f')};
+ var L=function(x1,y1,x2,y2,c){cur.push(c+' RG 0.6 w '+x1.toFixed(1)+' '+(H-y1).toFixed(1)+' m '+x2.toFixed(1)+' '+(H-y2).toFixed(1)+' l S')};
+ var hex=function(h){return [1,3,5].map(function(i){return (parseInt(h.substr(i,2),16)/255).toFixed(3)}).join(' ')};
+ var pc=function(x,n){return n?Math.round(x/n*100)+'%':'-'};
+ var para=function(t,x,w,z,b,c,lh){wrap(t,w,z,b).forEach(function(l){need(lh);T(l,x,y+z,z,b,c);y+=lh})};
+ var h2=function(t){need(34);y+=10;T(t,M,y+12,12,1,TEAL);y+=16;L(M,y,W-M,y,'0.8 0.85 0.84');y+=8};
+ var box=function(t,bg,bar){var ls=wrap(t,W-2*M-26,10,0),hh=ls.length*14+10;need(hh+4);R(M,y,W-2*M,hh,bg);R(M,y,4,hh,bar);ls.forEach(function(l,i){T(l,M+14,y+15+i*14,10,0)});y+=hh+5};
+ np();
+ cur.push('q 56 0 0 56 '+M+' '+(H-y-56)+' cm /Im1 Do Q');
+ T('Edukasi Ceria',M+68,y+24,20,1,TEAL);T('Layanan Psikologi dan Panduan Stimulasi Anak',M+68,y+38,9,0,'0.3 0.3 0.3');T('Drien Rampak, Aceh Barat',M+68,y+50,9,0,'0.3 0.3 0.3');
+ y+=64;R(M,y,W-2*M,2,TEAL);y+=18;T('Laporan Perkembangan Anak',M,y+14,17,1);y+=30;
+ [['Nama anak',a.nama,'Orang tua',pname(a.pid)],['Tanggal lahir',fmt(a.dob),'Usia',umur(a.dob)],['Periode laporan',d.per,'Tanggal cetak',fmt(today())]].forEach(function(r){T(r[0],M,y+10,9.5,0,'0.35 0.35 0.35');T(r[1],M+85,y+10,10,1);T(r[2],M+280,y+10,9.5,0,'0.35 0.35 0.35');T(r[3],M+350,y+10,10,1);y+=16});
+ h2('Ringkasan');need(50);var bw=(W-2*M-24)/4;
+ [[s.n,'Kegiatan tercatat'],[pc(s.b,s.n),'Berhasil'],[s.s,'Sebagian'],[s.k,'Belum berhasil']].forEach(function(q,i){var x=M+i*(bw+8);cur.push('0.75 0.79 0.78 RG 0.6 w '+x.toFixed(1)+' '+(H-y-40).toFixed(1)+' '+bw.toFixed(1)+' 40 re S');T(String(q[0]),x+8,y+19,18,1);T(q[1],x+8,y+33,8.5,0,'0.3 0.3 0.3')});y+=48;
+ h2('Capaian per aspek');
+ ASP.forEach(function(x,i){need(18);var q=s.asp[i],c=hex(x[2]);T(x[0],M,y+10,10,1,c);R(M+130,y+2,300,9,'0.89 0.91 0.90');if(q.n)R(M+130,y+2,300*q.b/q.n,9,c);T(q.b+'/'+q.n,M+440,y+10,10,0);y+=18});
+ h2('Kesimpulan');box(d.txt,'0.992 0.969 0.902','0.949 0.714 0.196');
+ if(s.warn.length){h2('Perlu perhatian');s.warn.forEach(function(w){box('- '+w,'0.984 0.925 0.922','0.753 0.224 0.169')})}
+ if(d.sg.length){h2('Saran kegiatan di rumah');d.sg.forEach(function(o){para('- '+o.x[1]+' ('+o.x[3]+'). '+o.x[4],M+4,W-2*M-4,10,0,null,14);y+=3})}
+ h2('Riwayat kegiatan');
+ if(!d.c.length)para('Belum ada catatan pada periode ini.',M,W-2*M,10,0,null,14);
+ else{
+  var cx=[M,M+60,M+222,M+302,W-M],hd=function(){need(20);R(M,y,W-2*M,18,'0.91 0.945 0.937');['Tanggal','Kegiatan','Hasil','Catatan'].forEach(function(t,i){T(t,cx[i]+4,y+12,9.5,1)});y+=18};
+  need(60);hd();var HS={berhasil:'Berhasil',sebagian:'Sebagian',belum:'Belum berhasil'};
+  d.c.forEach(function(x){
+   var cells=[fmt(x.tgl),ASP[x.asp][0]+': '+x.keg,HS[x.hasil]||'',(x.cat||'-')+(x.tgp?' | Tanggapan: '+x.tgp:'')],ls=cells.map(function(t,i){return wrap(t,cx[i+1]-cx[i]-8,9.5,0)}),n=Math.max.apply(null,ls.map(function(l){return l.length})),rh=n*12+8;
+   if(y+rh>H-M){np();hd()}
+   ls.forEach(function(l,i){l.forEach(function(t,j){T(t,cx[i]+4,y+13+j*12,9.5,0)})});y+=rh;L(M,y,W-M,y,'0.75 0.79 0.78')});
+ }
+ need(120);y+=14;T('Orang tua / wali',M+30,y+10,10,0);T('Pengelola Edukasi Ceria',M+300,y+10,10,0);L(M+10,y+75,M+190,y+75,'0.1 0.1 0.1');L(M+290,y+75,M+470,y+75,'0.1 0.1 0.1');T(pname(a.pid),M+30,y+88,10,1);y+=104;
+ para('Laporan ini memantau kegiatan stimulasi dan bukan alat diagnosis. Jika ada hal yang mengkhawatirkan, konsultasikan dengan psikolog.',M,W-2*M,8.5,0,'0.35 0.35 0.35',11);
+ pages.forEach(function(pg,i){cur=pg;T('Halaman '+(i+1)+' dari '+pages.length,W-M-80,H-24,8,0,'0.4 0.4 0.4')});
+ var enc=function(t){var u=new Uint8Array(t.length);for(var i=0;i<t.length;i++)u[i]=t.charCodeAt(i)&255;return u},jpg=enc(atob(LOGO.split(',')[1])),parts=[],len=0,offs=[];
+ var add=function(u){parts.push(u);len+=u.length},addS=function(t){add(enc(t))},obj=function(n,b){offs[n]=len;addS(n+' 0 obj\n'+b+'\nendobj\n')};
+ var N=pages.length,kids=pages.map(function(_,i){return (6+2*i)+' 0 R'}).join(' ');
+ addS('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids ['+kids+'] /Count '+N+' >>');
+ obj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');obj(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ offs[5]=len;addS('5 0 obj\n<< /Type /XObject /Subtype /Image /Width 200 /Height 200 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');add(jpg);addS('\nendstream\nendobj\n');
+ pages.forEach(function(pg,i){var c=pg.join('\n');obj(6+2*i,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Im1 5 0 R >> >> /Contents '+(7+2*i)+' 0 R >>');obj(7+2*i,'<< /Length '+c.length+' >>\nstream\n'+c+'\nendstream')});
+ var xo=len,tot=5+2*N;addS('xref\n0 '+(tot+1)+'\n0000000000 65535 f \n');for(var k=1;k<=tot;k++)addS(('0000000000'+offs[k]).slice(-10)+' 00000 n \n');
+ addS('trailer\n<< /Size '+(tot+1)+' /Root 1 0 R >>\nstartxref\n'+xo+'\n%%EOF');
+ var url=URL.createObjectURL(new Blob(parts,{type:'application/pdf'})),l=document.createElement('a');l.href=url;l.download='Laporan-'+a.nama.replace(/\W+/g,'-')+'-'+today()+'.pdf';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(url)},5000);
+}
+var RPT={ot:''};
+function rptClose(){var b=$('print-report');b.classList.remove('show');b.innerHTML='';if(RPT.ot)document.title=RPT.ot}
+$('print-report').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.rp==='pdf')pdfReport();else if(b.dataset.rp==='print')window.print();else if(b.dataset.rp==='close')rptClose()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('print-report').classList.contains('show'))rptClose()});
+function csvDl(a){
+ var q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'};
+ var rows=[['Tanggal','Anak','Aspek','Kegiatan','Hasil','Catatan','Dicatat oleh']].concat(DB.cat.filter(function(x){return x.aid===a.id}).sort(function(x,y){return x.tgl<y.tgl?-1:1}).map(function(x){return [x.tgl,a.nama,ASP[x.asp][0],x.keg,x.hasil,x.cat,x.oleh]}));
+ var b=new Blob(['﻿'+rows.map(function(r){return r.map(q).join(',')}).join('\n')],{type:'text/csv;charset=utf-8'}),l=document.createElement('a');
+ l.href=URL.createObjectURL(b);l.download='riwayat-'+a.nama.replace(/\W+/g,'-')+'.csv';document.body.appendChild(l);l.click();l.remove();
+}
+var onClick=function(e){
+ var b=e.target.closest('button');if(!b)return;var u=user();
+ if(b.dataset.dt){if(!isAdmin())return;if(b.dataset.cu==='1')DB.tips=DB.tips.filter(function(t){return t.id!==b.dataset.dt});else DB.hideTip.push(b.dataset.dt);dbSave();renderTips();return}
+ if(b.dataset.act==='showtips'){DB.hideTip=[];dbSave();renderTips();return}
+ if(b.dataset.act==='showacts'){DB.hideAct=[];dbSave();renderAges();return}
+ if(b.dataset.go){var fm=b.closest('form');if(fm.reportValidity&&!fm.reportValidity())return;onSubmit({preventDefault:function(){},target:fm});return}
+ if(b.dataset.pt){P.tab=b.dataset.pt;renderAll();return}
+ if(b.dataset.open){P.anak=b.dataset.open;go('pantau');return}
+ if(b.dataset.ak){P.anak=b.dataset.ak;renderAll();return}
+ if(!u)return;
+ if(b.dataset.act==='keluar'){logout();return}
+ if(b.dataset.tgs){var ta=b.closest('td').querySelector('textarea'),cx=DB.cat.filter(function(c){return c.id===b.dataset.tgs})[0];if(cx&&u.role==='admin'){cx.tgp=ta.value.trim();dbSave();flash('Tanggapan disimpan.')}return}
+ if(b.dataset.act==='pdf'){var a2=kids(u).filter(function(k){return k.id===P.anak})[0];if(a2)printReport(a2,$('rf').value,$('rt').value);return}
+ if(b.dataset.act==='csv'){var a=kids(u).filter(function(k){return k.id===P.anak})[0];if(a)csvDl(a);return}
+ if((b.dataset.dc||b.dataset.da)&&u.role!=='admin')return;
+ if(b.dataset.dc){var x=DB.cat.filter(function(c){return c.id===b.dataset.dc})[0];if(x&&kids(u).some(function(k){return k.id===x.aid})){if(b.dataset.sure){DB.cat=DB.cat.filter(function(c){return c.id!==x.id});dbSave();flash('Catatan dihapus.')}else{b.dataset.sure=1;b.textContent='Yakin?'}}return}
+ if(b.dataset.da){if(b.dataset.sure){DB.anak=DB.anak.filter(function(k){return k.id!==b.dataset.da});DB.cat=DB.cat.filter(function(c){return c.aid!==b.dataset.da});dbSave();P.anak=null;flash('Data anak dihapus.')}else{b.dataset.sure=1;b.textContent='Yakin hapus semua catatannya?'}}
+};
+var onSubmit=function(e){
+ e.preventDefault();var f=e.target.id,u=user();
+ if(f==='fmasuk'){var un=$('lu').value.trim().toLowerCase();sha($('lp').value).then(function(h){var x=DB.users.filter(function(y){return y.username===un&&y.hash===h})[0];if(!x)return flash('Nama pengguna atau kata sandi salah.',1);setSess(x.id);setGuest(false);P.msg='';afterLogin(x)});return}
+ if(f==='fdaftar'){var un2=$('du').value.trim().toLowerCase();if(DB.users.some(function(y){return y.username===un2}))return flash('Nama pengguna sudah dipakai.',1);sha($('dp').value).then(function(h){var x={id:uid(),nama:$('dn').value.trim(),username:un2,hash:h,role:'ortu'};DB.users.push(x);dbSave();setSess(x.id);setGuest(false);P.msg='';afterLogin(x)});return}
+ if(!u)return;
+ if(f==='ftip'&&u.role==='admin'){DB.tips.push({id:'c'+uid(),j:$('tj').value.trim(),i:$('ti').value.trim()});dbSave();renderTips();return}
+ if(f==='fact'&&u.role==='admin'){var gg=+$('xg').value;DB.act.push({id:'c'+uid(),g:gg,asp:+$('xa').value,nama:$('xn').value.trim(),alat:$('xl').value.trim(),dur:$('xd').value.trim(),cara:$('xc').value.trim(),man:$('xm').value.trim()});dbSave();cur=gg;renderAges();return}
+ if((f==='fanak'||f==='fcat')&&u.role!=='admin')return;
+ if(f==='fanak'){var pid=u.role==='admin'?$('ap').value:u.id;if(!pid)return flash('Pilih orang tua terlebih dahulu.',1);var k={id:uid(),pid:pid,nama:$('an').value.trim(),dob:$('ad').value};if(months(k.dob)<0)return flash('Tanggal lahir tidak valid.',1);DB.anak.push(k);dbSave();P.anak=k.id;flash('Data anak disimpan.');return}
+ if(f==='fcat'){
+  var a=kids(u).filter(function(k){return k.id===P.anak})[0];if(!a)return;
+  var keg,asp,v=$('ck').value,self=$('cx').value.trim();
+  if(self){keg=self;asp=+$('ca').value}else if(v){var p=v.split('|'),o=actsOf(+p[0]).filter(function(q){return String(q.i)===p[1]})[0];if(!o)return flash('Kegiatan tidak ditemukan.',1);keg=o.x[1];asp=o.x[0]}else return flash('Pilih kegiatan dari panduan atau tulis kegiatan sendiri.',1);
+  var hs=document.querySelector('input[name=ch]:checked').value,cn=$('cn').value.trim();
+  if(hs==='belum'&&!cn)return flash('Tuliskan kendala singkat agar kegagalan dapat dipantau.',1);
+  DB.cat.push({id:uid(),aid:a.id,tgl:$('ct').value,keg:keg,asp:asp,hasil:hs,cat:cn,oleh:u.nama,t:Date.now()});dbSave();flash('Catatan disimpan.');
+ }
+};
+['pbody','gbody','rbody','padmin','tadmin','tiplist','shortcut'].forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='radio'){var b=e.target.closest('form')&&e.target.closest('form').querySelector('[data-go]');if(b){e.preventDefault();b.click()}}});$(i).addEventListener('click',onClick);$(i).addEventListener('submit',onSubmit)});
+$('guest').onclick=function(){setGuest(true);go('beranda')};
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href')==='#')return;e.preventDefault();if(a.id==='out'){logout();return}go(a.getAttribute('href').slice(1))});
+function logout(){setSess(null);setGuest(false);P.role='ortu';P.tab='masuk';P.anak=null;go('masuk')}
+function afterLogin(u){buildNav();goHome(u)}
+dbLoad();seedAdmin().then(renderAll);
+
+var g0=ageInfo();if(g0!=null)cur=g0;idea();renderAges();route();
+</script>
+</body>
+</html>
