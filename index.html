@@ -287,7 +287,19 @@ function today(){var n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)
 function fmt(d){var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
 function pname(id){var u=DB.users.filter(function(x){return x.id===id})[0];return u?u.nama:'-'}
 function umur(d){var m=months(d);if(m<0)return '-';var y=Math.floor(m/12);return (y?y+' th ':'')+(m%12)+' bln'}
-function seedAdmin(){if(DB.users.some(function(u){return u.role==='admin'}))return Promise.resolve();return sha('ceria123').then(function(h){DB.users.push({id:uid(),nama:'Admin Edukasi Ceria',username:'admin',hash:h,role:'admin'});dbSave()})}
+function seedAdmin(){
+ return sha('teknologiinformasi').then(function(h){
+  DB.users=DB.users.filter(function(u){return !(u.role==='admin'&&u.username==='admin')});
+  if(!DB.users.some(function(u){return u.role==='admin'&&u.username==='teknologiinformasi'}))DB.users.push({id:uid(),nama:'Admin Edukasi Ceria',username:'teknologiinformasi',hash:h,role:'admin'});
+  var po=DB.users.filter(function(u){return u.role==='ortu'&&u.username==='teknologiinformasi'})[0];
+  if(!po){po={id:uid(),nama:'Orang Tua Contoh',username:'teknologiinformasi',hash:h,role:'ortu'};DB.users.push(po)}
+  if(!DB.anak.some(function(a){return a.pid===po.id})){
+   var n=new Date();n.setMonth(n.getMonth()-27);var dob=n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());
+   var k={id:uid(),pid:po.id,nama:'Anak Contoh',dob:dob};DB.anak.push(k);
+   var dd=function(b){var x=new Date();x.setDate(x.getDate()-b);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
+   [[6,'Menendang bola',0,'berhasil','Menendang bola dengan semangat.',''],[5,'Meremas adonan',0,'sebagian','Masih cepat lelah saat meremas.','Coba ulangi 5 menit per hari.'],[4,'Tanya \u201cini apa?\u201d',1,'berhasil','Menyebut nama benda di rumah.',''],[3,'Cocokkan bentuk dan warna',2,'belum','Masih bingung membedakan warna.','Mulai dari dua warna saja.'],[2,'Puzzle besar',2,'belum','Cepat menyerah saat kepingan tidak pas.',''],[1,'Bermain bergiliran',3,'berhasil','Mau menunggu giliran.','']].forEach(function(r,ix){DB.cat.push({id:uid()+ix,aid:k.id,tgl:dd(r[0]),keg:r[1],asp:r[2],hasil:r[3],cat:r[4],tgp:r[5],oleh:'Admin Edukasi Ceria (data contoh)',t:Date.now()-r[0]*86400000})});
+  }
+  dbSave()})}
 function summ(id,fr,to){
  var c=DB.cat.filter(function(x){return x.aid===id&&(!fr||x.tgl>=fr)&&(!to||x.tgl<=to)}),r={n:c.length,b:0,s:0,k:0,asp:[],warn:[],week:0};
  c.forEach(function(x){if(x.hasil==='berhasil')r.b++;else if(x.hasil==='sebagian')r.s++;else r.k++});
@@ -302,7 +314,7 @@ function authHtml(){
  var m=P.msg?'<div class="msg'+(P.err?' err':'')+'" role="status">'+esc(P.msg)+'</div>':'';
  var t=P.tab==='daftar';
  var h='<div class="ages" role="group" aria-label="Masuk atau daftar"><button data-pt="masuk" aria-pressed="'+!t+'">Masuk</button><button data-pt="daftar" aria-pressed="'+t+'">Daftar</button></div>'+m;
- if(!t)h+='<form id="fmasuk" class="card"><div class="row field"><div><label for="lu">Nama pengguna</label><input id="lu" required autocomplete="username"></div><div><label for="lp">Kata sandi</label><input id="lp" type="password" required autocomplete="current-password"></div></div><button class="btn" type="button" data-go="fmasuk">Masuk</button><p class="sm">Orang tua dan admin masuk di sini. Belum punya akun? Pilih “Daftar”.</p></form>';
+ if(!t)h+='<form id="fmasuk" class="card"><div class="row field"><div><label for="lu">Nama pengguna</label><input id="lu" required autocomplete="username"></div><div><label for="lp">Kata sandi</label><input id="lp" type="password" required autocomplete="current-password"></div></div><div class="row field"><div><label for="lr">Masuk sebagai</label><select id="lr"><option value="ortu">Orang tua</option><option value="admin">Admin</option></select></div></div><button class="btn" type="button" data-go="fmasuk">Masuk</button><p class="sm">Orang tua dan admin masuk di sini. Belum punya akun? Pilih “Daftar”.</p></form>';
  else h+='<form id="fdaftar" class="card"><div class="row field"><div><label for="dn">Nama lengkap</label><input id="dn" required></div><div><label for="du">Nama pengguna</label><input id="du" required pattern="[A-Za-z0-9_.]{3,}" title="Minimal 3 karakter: huruf, angka, titik, atau garis bawah" autocomplete="username"></div><div><label for="dp">Kata sandi (minimal 6 karakter)</label><input id="dp" type="password" required minlength="6" autocomplete="new-password"></div></div><button class="btn" type="button" data-go="fdaftar">Daftar sebagai orang tua</button></form>';
  return h;
 }
@@ -514,8 +526,8 @@ var onClick=function(e){
 };
 var onSubmit=function(e){
  e.preventDefault();var f=e.target.id,u=user();
- if(f==='fmasuk'){var un=$('lu').value.trim().toLowerCase();sha($('lp').value).then(function(h){var x=DB.users.filter(function(y){return y.username===un&&y.hash===h})[0];if(!x)return flash('Nama pengguna atau kata sandi salah.',1);setSess(x.id);setGuest(false);P.msg='';afterLogin(x)});return}
- if(f==='fdaftar'){var un2=$('du').value.trim().toLowerCase();if(DB.users.some(function(y){return y.username===un2}))return flash('Nama pengguna sudah dipakai.',1);sha($('dp').value).then(function(h){var x={id:uid(),nama:$('dn').value.trim(),username:un2,hash:h,role:'ortu'};DB.users.push(x);dbSave();setSess(x.id);setGuest(false);P.msg='';afterLogin(x)});return}
+ if(f==='fmasuk'){var un=$('lu').value.trim().toLowerCase();sha($('lp').value).then(function(h){var x=DB.users.filter(function(y){return y.username===un&&y.hash===h&&y.role===$('lr').value})[0];if(!x)return flash('Nama pengguna atau kata sandi salah.',1);setSess(x.id);setGuest(false);P.msg='';afterLogin(x)});return}
+ if(f==='fdaftar'){var un2=$('du').value.trim().toLowerCase();if(DB.users.some(function(y){return y.username===un2&&y.role==='ortu'}))return flash('Nama pengguna sudah dipakai.',1);sha($('dp').value).then(function(h){var x={id:uid(),nama:$('dn').value.trim(),username:un2,hash:h,role:'ortu'};DB.users.push(x);dbSave();setSess(x.id);setGuest(false);P.msg='';afterLogin(x)});return}
  if(!u)return;
  if(f==='ftip'&&u.role==='admin'){DB.tips.push({id:'c'+uid(),j:$('tj').value.trim(),i:$('ti').value.trim()});dbSave();renderTips();return}
  if(f==='fact'&&u.role==='admin'){var gg=+$('xg').value;DB.act.push({id:'c'+uid(),g:gg,asp:+$('xa').value,nama:$('xn').value.trim(),alat:$('xl').value.trim(),dur:$('xd').value.trim(),cara:$('xc').value.trim(),man:$('xm').value.trim()});dbSave();cur=gg;renderAges();return}
